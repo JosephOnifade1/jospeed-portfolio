@@ -53,6 +53,9 @@ export default function CaseStudy() {
   if (fromArchive) {
     returnPath = `${fromGallery ? '/gallery' : '/work'}${archiveSearch(state.category, fromGallery ? project.id : null)}`;
     returnLabel = fromGallery ? 'Back to 3D gallery' : 'Back to project archive';
+  } else if (state?.entry === 'work_with_me' && project.sample?.clientQuestion) {
+    returnPath = `/#service-${project.id}`;
+    returnLabel = 'Back to work with me';
   } else if (state?.entry === 'builds') {
     returnPath = `/builds#${project.id}`;
     returnLabel = 'Back to builds';
@@ -164,10 +167,10 @@ export default function CaseStudy() {
               </aside>
             </div>
           </article>
-          <div className="case-handoff">
+          <div id="case-inquiry" className="case-handoff">
             <div>
               <div className="folio-kicker">Work with Joseph</div>
-              <h2 id="case-inquiry-title">Have a similar project?</h2>
+              <h2 id="case-inquiry-title" data-section-title tabIndex={-1}>Have a similar project?</h2>
             </div>
             <a
               data-needs-js

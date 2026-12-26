@@ -62,7 +62,7 @@ test('venture hit areas open the product, case study and separate repositories, 
     if (hasCase) {
       await expect(item.locator('figcaption')).toContainText('Sample data');
     } else {
-      await expect(item.getByRole('link')).toHaveCount(1);
+      await expect(item.getByRole('link')).toHaveCount(slug === 'crowline' ? 2 : 1);
     }
     const external = item.locator('a[target="_blank"]');
     await expect(external).toHaveAttribute('href', url);

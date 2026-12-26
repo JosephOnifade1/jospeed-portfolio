@@ -661,6 +661,37 @@
   .note-list li:not(.lead-note) a { grid-template-columns: 76px minmax(0, 1fr) auto; padding-block: 13px; }
 }
 
+/* A client question leads to a small piece of working evidence, then an inquiry. */
+.services-section { background: #141c14; }
+.service-board {
+  display: grid;
+  grid-template-columns: minmax(190px, .8fr) repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 60px);
+}
+.service-board .support-title { width: fit-content; font-size: clamp(28px, 2.5vw, 38px); text-wrap: balance; }
+.service-board header p { margin-top: 12px; max-width: 32ch; }
+.service-sample { border-top: 1px solid #65775e; padding-top: 15px; display: flex; flex-direction: column; align-items: flex-start; }
+.service-sample h3 {
+  margin: 10px 0 16px;
+  font: 600 clamp(21px, 2vw, 29px)/1.2 var(--font-ui);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.service-sample .quiet-label span { margin-inline: 4px; }
+.service-sample h3 + a { margin-top: auto; }
+.service-sample .text-link svg { flex: none; }
+.service-discuss { color: var(--paper); }
+.blog-prose img { display: block; max-width: 100%; height: auto; }
+#work-with-me, .service-sample, #case-inquiry { scroll-margin-top: var(--anchor-gap); }
+@media (max-width: 900px) {
+  .service-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-board header { grid-column: 1 / -1; }
+  .service-board header p { max-width: 50ch; }
+}
+@media (max-width: 640px) {
+  .service-board { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Contact form is the first task; direct email is a fallback, not a competing panel. */
 .contact-section {
   background: radial-gradient(ellipse at 5% 10%, #192316 0%, transparent 65%), #10150e;

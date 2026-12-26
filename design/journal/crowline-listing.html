@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Crowline — public listing, reader’s copy</title>
+<!-- Source: https://crowline.site/jobs. A typeset excerpt of public text, not the original UI.
+     Reproduce: npx playwright screenshot --viewport-size='1200,630' design/journal/crowline-listing.html public/projects/journal/crowline-listing.jpg -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1200px; height: 630px; display: flex; flex-direction: column; justify-content: space-between; padding: 45px 66px; color: #233e34; background: #dce5d7; font: 22px 'DejaVu Sans', sans-serif; }
+  header, footer { display: flex; justify-content: space-between; align-items: center; font: 19px 'DejaVu Sans Mono', monospace; letter-spacing: 2px; }
+  header { padding-bottom: 16px; border-bottom: 2px solid #738f7f; }
+  article { margin: 0 auto; width: 948px; padding: 30px 40px; background: #fcf9ef; border: 1px solid #7c9284; border-left: 9px solid #365c49; box-shadow: 7px 7px #c1d0c2; }
+  small { font: 18px 'DejaVu Sans Mono', monospace; color: #4e6457; }
+  h1 { margin: 15px 0 6px; font: 54px/1.15 'DejaVu Serif', serif; letter-spacing: -2px; }
+  .location { margin: 0; font-size: 30px; }
+  .access { margin: 24px 0; color: #435348; }
+  .labels { border-top: 1px solid #b9c2b5; padding-top: 17px; display: flex; justify-content: space-between; font-weight: bold; }
+  footer { padding-top: 17px; border-top: 2px solid #738f7f; }
+</style>
+<header><span>JOSPEED &nbsp;/&nbsp; FIELD NOTES</span><span>PLATE 08</span></header>
+<article>
+  <small>PUBLIC LISTING &nbsp; / &nbsp; EXCERPT</small>
+  <h1>Reservations Executive</h1>
+  <p class="location">Jaipur, RJ, India</p>
+  <p class="access">Employer unlocked with full access</p>
+  <div class="labels"><span>Verified direct</span><span>Unlock to apply</span></div>
+</article>
+<footer><span>CROWLINE.SITE/JOBS</span><span>READER’S COPY</span></footer>
+</html>
