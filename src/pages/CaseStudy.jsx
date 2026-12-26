@@ -48,9 +48,15 @@ export default function CaseStudy() {
   const { name, caseStudy: study, visual } = project;
   const fromGallery = state?.entry === 'work_gallery';
   const fromArchive = state?.entry === 'work_archive' || fromGallery;
-  const returnPath = fromArchive
-    ? `${fromGallery ? '/gallery' : '/work'}${archiveSearch(state.category, fromGallery ? project.id : null)}`
-    : '/#projects';
+  let returnPath = '/#projects';
+  let returnLabel = 'Back to selected work';
+  if (fromArchive) {
+    returnPath = `${fromGallery ? '/gallery' : '/work'}${archiveSearch(state.category, fromGallery ? project.id : null)}`;
+    returnLabel = fromGallery ? 'Back to 3D gallery' : 'Back to project archive';
+  } else if (state?.entry === 'builds') {
+    returnPath = `/builds#${project.id}`;
+    returnLabel = 'Back to builds';
+  }
   const buildNote = companionFor(`/case-study/${id}`, getAllPosts());
   const { sample } = project;
   const hasBooking = sample?.kind === 'booking';
@@ -63,12 +69,7 @@ export default function CaseStudy() {
         <div className="wrap">
           <nav className="case-breadcrumb" aria-label="Breadcrumb">
             <Link to={returnPath}>
-              <ArrowLeft size={16} />{' '}
-              {fromGallery
-                ? 'Back to 3D gallery'
-                : fromArchive
-                  ? 'Back to project archive'
-                  : 'Back to selected work'}
+              <ArrowLeft size={16} /> {returnLabel}
             </Link>
             <span className="quiet-label" aria-current="page">Case study / {name}</span>
           </nav>

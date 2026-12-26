@@ -1,3 +1,6 @@
+// The public form action expected by both native and enhanced inquiry tests.
+export const inquiryEndpoint = 'https://formspree.io/f/xwloqglp';
+
 // No real messages, analytics beacons or external services during the journey tests.
 export async function mockExternalServices({ page, baseURL }) {
   await page.route('**/*', (route) => {

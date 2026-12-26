@@ -22,6 +22,7 @@ export default function Footer() {
         <nav aria-label="Footer navigation">
           {[
             ['All projects', '/work'],
+            ['Builds', '/builds'],
             ['About', '/#about'],
             ['Blog', '/blog'],
             ['Contact', '/#contact'],
