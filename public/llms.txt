@@ -3,7 +3,7 @@
 > Full-Stack Software Engineer & AI Engineer based in Ibadan, Nigeria. Open to project work and engineering roles.
 
 - [Portfolio](https://buildwithjospeed.vercel.app/): Selected work, background and contact.
-- [Founder directory](https://buildwithjospeed.vercel.app/builds): Joseph’s own ventures, followed by client projects and experiments.
+- [Founder directory](https://buildwithjospeed.vercel.app/builds): Joseph’s founder-led ventures, other products, client work and experiments.
 - [Project archive](https://buildwithjospeed.vercel.app/work): Mobile apps, web products and automation projects.
 - [Engineering blog](https://buildwithjospeed.vercel.app/blog): Field notes and build guides.
 - [Contact](https://buildwithjospeed.vercel.app/#contact): josephonifade21@gmail.com

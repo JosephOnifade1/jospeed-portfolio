@@ -89,7 +89,7 @@
   text-wrap: balance;
 }
 .build-section-heading > p { max-width: 34ch; color: var(--caption); font-size: 14px; line-height: 1.5; }
-.venture-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 2.5vw, 36px); }
+.venture-shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(22px, 2.5vw, 36px); }
 .venture-entry, .register-entry { position: relative; min-width: 0; }
 .venture-entry { display: flex; flex-direction: column; height: 100%; padding-bottom: 3px; border-bottom: 1px solid var(--hairline); }
 .build-cover { margin-top: 14px; }
@@ -105,8 +105,8 @@
 .build-mat img { display: block; width: 100%; height: auto; border: 1px solid #b7b7a6; }
 .build-cover[data-style='slate'] .build-mat { background: #bec6c5; border-color: #b2baba; }
 .build-cover[data-style='slate'] img { border-color: #6f7978; }
-.build-cover[data-style='photo'] .build-mat { padding: 0; }
-.build-cover[data-style='photo'] img { height: 100%; object-fit: cover; border: 0; }
+.build-cover[data-style='full'] .build-mat { padding: 0; }
+.build-cover[data-style='full'] img { height: 100%; object-fit: cover; border: 0; }
 .build-cover figcaption {
   display: flex;
   justify-content: space-between;
@@ -190,6 +190,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .venture-entry, .register-entry { transition: border-color .18s ease; }
   .build-links a, .builds-contents a { transition: color .18s ease; }
+}
+@media (min-width: 1200px) {
+  .venture-shelf { grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); }
 }
 @media (max-width: 900px) {
   .venture-shelf { grid-template-columns: minmax(0, 1fr); gap: 26px; }

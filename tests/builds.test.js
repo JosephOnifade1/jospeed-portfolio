@@ -12,7 +12,11 @@ test('the directory indexes every case exactly once, alongside standalone ventur
   assert.equal(new Set(slugs).size, slugs.length);
   const caseURLs = WORK_INDEX.map(({ id }) => `/case-study/${id}`);
   assert.deepEqual(BUILDS.flatMap((b) => b.caseStudy || []).sort(), caseURLs.sort());
-  assert.equal(bySlug('modeleap').caseStudy, undefined);
+  for (const [slug, url] of [['modeleap', 'https://modeleap.co'], ['crowline', 'https://crowline.site']]) {
+    const standalone = bySlug(slug);
+    assert.equal(standalone.website, url);
+    assert.equal(standalone.caseStudy, undefined);
+  }
   assert.equal(FEATURED_BUILDS.length + OTHER_BUILDS.length, BUILDS.length);
   for (const group of [FEATURED_BUILDS, OTHER_BUILDS]) {
     const order = group.map((b) => b.sortOrder);
@@ -21,12 +25,19 @@ test('the directory indexes every case exactly once, alongside standalone ventur
 });
 
 test('ownership and lifecycle are separate from publication of the case studies', () => {
-  for (const [slug, status] of [['modeleap', 'Building'], ['quivellox', 'In Development'], ['borynx', 'In Development']]) {
+  for (const [slug, status, role] of [
+    ['modeleap', 'Building', 'Founder & Solo Builder'],
+    ['quivellox', 'In Development', 'Founder & Builder'],
+    ['borynx', 'In Development', 'Founder & Solo Builder'],
+    ['crowline', 'Live', 'Founder & Solo Builder'],
+  ]) {
     const venture = bySlug(slug);
-    assert.ok(venture.featured);
-    assert.equal(venture.role, 'Founder & Builder');
+    assert.ok(FEATURED_BUILDS.includes(venture));
+    assert.ok(!OTHER_BUILDS.includes(venture));
+    assert.equal(venture.role, role);
     assert.equal(venture.status, status);
   }
+  assert.equal(bySlug('borynx').role, WORK_INDEX.find(({ id }) => id === 'borynx').role);
   const clientWork = bySlug('revive-touch');
   assert.equal(clientWork.category, 'Client project');
   assert.equal(clientWork.featured, false);

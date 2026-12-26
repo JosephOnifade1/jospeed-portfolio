@@ -2,11 +2,12 @@ import { Link } from 'react-router-dom';
 import { ArrowDownRight, ArrowRight, ArrowUpRight } from 'lucide-react';
 import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
-import { BUILDS, FEATURED_BUILDS, OTHER_BUILDS } from '../data/builds.js';
+import { BUILDS, FEATURED_BUILDS, OTHER_BUILDS, SOLO_BUILT_VENTURES } from '../data/builds.js';
 import { profile } from '../data/profile.js';
 import '../styles/builds.css';
 
 const folio = (number) => String(number).padStart(2, '0');
+const soloNames = new Intl.ListFormat('en').format(SOLO_BUILT_VENTURES.map(({ name }) => name));
 
 function BuildLinks({ build }) {
   const { name, website, caseStudy, repository } = build;
@@ -132,7 +133,7 @@ export default function Builds() {
               <div><span className="index-label">01 / Founder-led</span>
                 <h2 id="ventures-title" data-section-title tabIndex={-1}>Featured ventures</h2>
               </div>
-              <p>I build software around real tasks, from casting a model to checking an AI answer against a PDF.</p>
+              {soloNames && <p>I’m the founder and solo builder of {soloNames}.</p>}
             </div>
             <ul className="venture-shelf">
               {FEATURED_BUILDS.map((build, i) => (
@@ -145,7 +146,7 @@ export default function Builds() {
               <div><span className="index-label">02 / Project register</span>
                 <h2 id="other-builds-title" data-section-title tabIndex={-1}>Other Projects &amp; Experiments</h2>
               </div>
-              <p>Client work and software experiments. Release status is noted where confirmed.</p>
+              <p>More products, client work and software experiments. Release status is noted where confirmed.</p>
             </div>
             <ul className="project-register">
               {OTHER_BUILDS.map((build, i) => (

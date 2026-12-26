@@ -10,8 +10,13 @@ import { wordmark } from './brand-mark.js';
 
 const { width, height } = cardSize;
 const folio = (n) => String(n).padStart(2, '0');
-const featured = FEATURED_BUILDS.slice(0, 3).map(({ name }, i) => {
-  const y = 257 + 65 * i;
+// Reserve the right column for up to four legible names; keep the total clear
+// if the directory later outgrows the space on a social card.
+const shown = FEATURED_BUILDS.slice(0, 4);
+const indexLabel = shown.length < FEATURED_BUILDS.length
+  ? `${shown.length} OF ${FEATURED_BUILDS.length} VENTURES` : 'FOUNDER-LED VENTURES';
+const featured = shown.map(({ name }, i) => {
+  const y = 257 + 60 * i;
   return `<path d="M825 ${y - 34}h315" stroke="#50564c"/>
     <text x="825" y="${y}" fill="#bac1ad" font-family="monospace" font-size="17">${folio(i + 1)}</text>
     <text x="868" y="${y}" font-size="${Math.min(30, 400 / name.length)}" fill="#eeeede">${esc(name.toUpperCase())}</text>`;
@@ -25,7 +30,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${
     <text x="58" y="172" font-family="monospace" font-size="18" letter-spacing="2" fill="#d8f36a">FOUNDER DIRECTORY</text>
     <text x="52" y="293" font-size="105" font-weight="bold" letter-spacing="-6" fill="#f5f4ee">Things I’m</text>
     <text x="55" y="412" font-family="DejaVu Serif, serif" font-size="118" font-style="italic" letter-spacing="-6" fill="#e5ebc7">building.</text>
-    <text x="825" y="195" font-family="monospace" font-size="17" letter-spacing="1.7" fill="#c6cabd">IN THE INDEX</text>${featured}
+    <text x="825" y="195" font-family="monospace" font-size="17" letter-spacing="1.7" fill="#c6cabd">${indexLabel}</text>${featured}
     <rect y="481" width="1200" height="149" fill="#f5f2e9"/>
     <text x="57" y="548" font-size="32" font-weight="bold" fill="#232722">${esc(profile.name)}</text>
     <text x="58" y="583" font-size="21" fill="#4f574a">Independent founder &amp; builder</text>
