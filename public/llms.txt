@@ -6,6 +6,7 @@
 - [Founder directory](https://buildwithjospeed.vercel.app/builds): Joseph’s founder-led ventures, other products, client work and experiments.
 - [Project archive](https://buildwithjospeed.vercel.app/work): Mobile apps, web products and automation projects.
 - [Engineering blog](https://buildwithjospeed.vercel.app/blog): Field notes and build guides.
+- [Work with me](https://buildwithjospeed.vercel.app/#work-with-me): Try a booking or trace a PDF citation before discussing a similar project.
 - [Contact](https://buildwithjospeed.vercel.app/#contact): josephonifade21@gmail.com
 - [GitHub](https://github.com/JosephOnifade1) and [LinkedIn](https://www.linkedin.com/in/joseph-onifade-ol): Public profiles.
 - [Upwork](https://www.upwork.com/freelancers/~01a476791ed9f8b084?mp_source=share): Freelance inquiries.

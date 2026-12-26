@@ -2,19 +2,21 @@ import { Link } from 'react-router-dom';
 import { ArrowDownRight, ArrowRight, ArrowUpRight } from 'lucide-react';
 import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
-import { BUILDS, FEATURED_BUILDS, OTHER_BUILDS, SOLO_BUILT_VENTURES } from '../data/builds.js';
+import { BUILDS, FEATURED_BUILDS, OTHER_BUILDS, soloVentureNames } from '../data/builds.js';
 import { profile } from '../data/profile.js';
+import { getPostBySlug } from '../utils/blog.js';
 import '../styles/builds.css';
 
 const folio = (number) => String(number).padStart(2, '0');
-const soloNames = new Intl.ListFormat('en').format(SOLO_BUILT_VENTURES.map(({ name }) => name));
 
 function BuildLinks({ build }) {
   const { name, website, caseStudy, repository } = build;
+  const note = build.fieldNote && getPostBySlug(build.fieldNote);
   const domain = website && new URL(website).hostname;
   const destinations = [
-    website && { href: website, label: domain, accessible: `Visit ${name} at ${domain}` },
+    website && { href: website, label: `Visit ${name}`, accessible: `Visit ${name} at ${domain}` },
     caseStudy && { href: caseStudy, label: 'Case study', accessible: `Read the ${name} case study`, internal: true },
+    note && { href: `/blog/${note.slug}`, label: note.title, accessible: note.title, internal: true },
     repository && { href: repository, label: 'Repository', accessible: `${name} repository` },
   ].filter(Boolean);
   if (!destinations.length) return null;
@@ -133,7 +135,7 @@ export default function Builds() {
               <div><span className="index-label">01 / Founder-led</span>
                 <h2 id="ventures-title" data-section-title tabIndex={-1}>Featured ventures</h2>
               </div>
-              {soloNames && <p>I’m the founder and solo builder of {soloNames}.</p>}
+              {soloVentureNames && <p>I’m the founder and solo builder of {soloVentureNames}.</p>}
             </div>
             <ul className="venture-shelf">
               {FEATURED_BUILDS.map((build, i) => (

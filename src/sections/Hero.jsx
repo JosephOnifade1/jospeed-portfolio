@@ -2,13 +2,14 @@ import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { locationLabel, profile } from '../data/profile.js';
+import { SOLO_BUILT_VENTURES, soloVentureNames } from '../data/builds.js';
 import { WORK_INDEX } from '../data/projects.js';
 import { getAllPosts } from '../utils/blog.js';
 
 const STATS = [
   { value: WORK_INDEX.length, label: 'Case studies' },
   { value: getAllPosts().length, label: 'Field notes', to: '/blog' },
-  { value: '∞', label: 'Curiosity' },
+  { value: SOLO_BUILT_VENTURES.length, label: 'Solo-built ventures', to: '/builds#ventures' },
 ];
 
 export default function Hero() {
@@ -73,13 +74,11 @@ export default function Hero() {
             </span>
           </div>
 
-          {/* Editorial Headline */}
-          <h1
-            id="hero-headline"
-            data-route-title
-            tabIndex={-1}
+          {/* Keep the visual tagline; the heading below identifies the engineer. */}
+          <p
             className="hero-anim-2"
             style={{
+              fontFamily: 'var(--font-ui)',
               fontSize: 'clamp(46px, 5.4vw, 78px)',
               lineHeight: 1.04,
               fontWeight: 800,
@@ -91,19 +90,19 @@ export default function Hero() {
             Build.<br />
             Innovate.<br />
             <span style={{ color: 'var(--citron)' }}>Create More.</span>
-          </h1>
+          </p>
 
           <div id="hero-sub" className="hero-intro hero-anim-3">
-            <p className="hero-identity">
+            <h1 id="hero-headline" className="hero-identity" data-route-title tabIndex={-1}>
               {profile.role} · <span>{locationLabel}</span>
-            </p>
+            </h1>
             <p>
-              I build tools like{' '}
+              I’m {profile.name}, founder and solo builder of {soloVentureNames}. In{' '}
               <Link to="/case-study/quivellox" state={{ entry: 'hero' }} aria-label="Quivellox case study">
                 Quivellox
               </Link>
-              , where readers can check an AI answer against the passage it came from. I’m open to client
-              projects and engineering roles.
+              , you can check an AI answer against its source. I’m open to{' '}
+              <Link to="/#work-with-me">client projects</Link> and engineering roles.
             </p>
           </div>
 
@@ -273,6 +272,7 @@ export default function Hero() {
           text-decoration: underline;
           text-underline-offset: 0.2em;
         }
+        .hero-intro a { white-space: nowrap; }
         .hero-intro a:hover, a.hero-stat:hover .hero-stat-label { color: var(--citron-light); }
 
         /* Stats Dock Styling */

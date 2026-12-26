@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, X } from 'lucide-react';
 import { recordInquiry } from '../utils/portfolioAnalytics.js';
 
@@ -6,18 +7,19 @@ const CONTACT_ENDPOINT = 'https://formspree.io/f/xwloqglp';
 
 // The same named controls feed the enhanced JSON request and the native POST.
 export default function InquiryForm({ project, labelledBy, native = false, onNoteChange }) {
-  const [removedProject, setRemovedProject] = useState(null);
+  const { key: visit } = useLocation();
+  const [dismissedVisit, setDismissedVisit] = useState(null);
   const [status, setStatus] = useState('idle');
   const confirmation = useRef(null);
   const message = useRef(null);
-  const reference = project && project.id !== removedProject ? project.name : null;
+  const reference = project && dismissedVisit !== visit ? project.name : null;
 
   useEffect(() => {
     if (status === 'done') confirmation.current?.focus({ preventScroll: true });
   }, [status]);
 
   function removeReference() {
-    setRemovedProject(project.id);
+    setDismissedVisit(visit);
     message.current?.focus();
   }
 

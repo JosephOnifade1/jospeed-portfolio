@@ -6,7 +6,11 @@ export const PROJECTS = [
     name: 'Quivellox',
     shareSubtitle: 'Document Q&A with PDF citations',
     selection: 2,
-    sample: { kind: 'citation', hash: '#sample-answer', label: 'Check a sample citation' },
+    sample: {
+      kind: 'citation', hash: '#sample-answer', label: 'Check a sample citation',
+      clientQuestion: 'Can my team check an AI answer against our own PDFs?',
+      clientDemo: 'Follow a citation to its source',
+    },
     discipline: 'Document AI',
     role: 'Full-stack developer',
     delivery: 'Knowledge workspace',
@@ -65,6 +69,8 @@ export const PROJECTS = [
     selection: 1,
     sample: {
       kind: 'booking', hash: '#demo', label: 'Try a sample booking',
+      clientQuestion: 'When a customer books a slot, what does my team see?',
+      clientDemo: 'Book a time on the sample schedule',
       service: 'On-site massage', times: ['14:00', '14:30', '15:00'], exampleTime: '14:30',
     },
     discipline: 'Mobile apps',

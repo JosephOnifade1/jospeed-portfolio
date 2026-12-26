@@ -9,6 +9,7 @@ import Contact from './components/Contact.jsx';
 import Hero from './sections/Hero.jsx';
 import About from './sections/About.jsx';
 import Projects from './sections/Projects.jsx';
+import WorkWithMe from './sections/WorkWithMe.jsx';
 import BlogInsights from './sections/BlogInsights.jsx';
 import CaseStudy from './pages/CaseStudy.jsx';
 import ProjectArchive from './pages/ProjectArchive.jsx';
@@ -29,6 +30,7 @@ function Portfolio() {
         <Projects />
         <About />
         <BlogInsights />
+        <WorkWithMe />
         <Contact />
       </main>
       <Footer />

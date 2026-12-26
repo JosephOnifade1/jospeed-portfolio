@@ -4,9 +4,9 @@
 
 ## What changed
 
-The directory lists ten distinct builds: four featured founder-led ventures and six other projects. Joseph is the **founder and solo builder** of Borynx (In Development), [Crowline](https://crowline.site) (Live) and MODELEAP (Building). Quivellox retains its **Founder & Builder** credit and In Development stage. Crowline links directly to its job-search product, without an unconfirmed stack, repository or case study. Revive Touch remains client work, not a founder venture.
+The directory lists ten distinct builds: four featured founder-led ventures and six other projects. Joseph is the **founder and solo builder** of Borynx (In Development), [Crowline](https://crowline.site) (Live) and MODELEAP (Building). Quivellox retains its **Founder & Builder** credit and In Development stage. Crowline links to its job-search product and its published founder note, without an unconfirmed stack, repository or case study. Revive Touch remains client work, not a founder venture.
 
-The existing homepage, archive, gallery and case URLs remain in place. Builds is reachable from both navigation layouts, the footer, and the homepage’s Selected Work section. The new page has native links, section and project fragments, case-study return links, static HTML, canonical and Open Graph tags, an X large-image card, and a sitemap entry. The count, groups and structured list come from the directory records. See [Update the work](../README.md#update-the-work) to add another entry.
+The existing homepage, archive, gallery and case URLs remain in place. Builds is reachable from both navigation layouts, the footer, the homepage’s solo-venture count, and Selected Work. The new page has native links, section and project fragments, case-study return links, static HTML, canonical and Open Graph tags, an X large-image card, and a sitemap entry. The count, groups and structured list come from the directory records. See [Update the work](../README.md#update-the-work) to add another entry.
 
 ## File inventory
 

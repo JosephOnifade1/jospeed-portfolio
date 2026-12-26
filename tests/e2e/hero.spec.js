@@ -13,7 +13,10 @@ for (const javaScriptEnabled of [true, false]) {
       await page.goto('/');
       const hero = page.locator('#top');
       const intro = hero.locator('#hero-sub');
-      await expect(intro).toContainText('Full-Stack Software Engineer & AI Engineer · Ibadan, Nigeria');
+      await expect(intro.getByRole('heading', { level: 1 })).toHaveText('Full-Stack Software Engineer & AI Engineer · Ibadan, Nigeria');
+      await expect(intro).toContainText('Joseph Onifade, founder and solo builder of MODELEAP, Borynx, and Crowline.');
+      const ventures = hero.getByRole('link', { name: '3 Solo-built ventures' });
+      await expect(ventures).toHaveAttribute('href', '/builds#ventures');
       await expect(intro).toContainText('I’m open to client projects and engineering roles.');
       await expect(hero.getByRole('link', { name: 'Explore My Work' })).toHaveAttribute('href', '#projects');
       await expect(hero.getByRole('link', { name: 'Get in Touch' })).toHaveAttribute('href', '#contact');

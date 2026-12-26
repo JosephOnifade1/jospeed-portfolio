@@ -25,7 +25,7 @@ export default function Contact() {
     >
       <div className="wrap contact-layout">
         <div className="contact-invitation">
-          <div className="folio-kicker">04 / Get in touch</div>
+          <div className="folio-kicker">05 / Get in touch</div>
           <h2 id="contact-title" data-section-title tabIndex={-1}>
             Have a project or a role in mind? Let’s talk.
           </h2>

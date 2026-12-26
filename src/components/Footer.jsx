@@ -25,6 +25,7 @@ export default function Footer() {
             ['Builds', '/builds'],
             ['About', '/#about'],
             ['Blog', '/blog'],
+            ['Work with me', '/#work-with-me'],
             ['Contact', '/#contact'],
           ].map(([label, url]) => (
             <Link key={url} to={url}>

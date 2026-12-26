@@ -29,7 +29,7 @@ function fromCase(slug, details) {
   };
 }
 
-// Optional: status, website, repository, caseStudy, logo, coverImage,
+// Optional: status, website, repository, caseStudy, fieldNote (published blog slug), logo, coverImage,
 // coverAlt, coverCaption, coverStyle, technologies. sortOrder is editorial,
 // not a claim about launch dates. Add one record; counts and links follow.
 export const BUILDS = [
@@ -54,7 +54,7 @@ export const BUILDS = [
     slug: 'crowline', name: 'Crowline', category: 'Job search',
     description: 'Find jobs posted directly by employers, see how each role fits your experience, and apply on the employer’s own site.',
     role: SOLO_BUILDER_ROLE, status: 'Live', featured: true, sortOrder: 35,
-    website: 'https://crowline.site',
+    website: 'https://crowline.site', fieldNote: 'crowline-direct-applications',
     coverImage: '/projects/builds/crowline-path.svg',
     coverAlt: 'From an employer’s job listing, through role matching on Crowline, to the employer’s own application page.',
     coverCaption: 'Direct applications · Diagram', coverStyle: 'full',
@@ -72,3 +72,4 @@ export const BUILDS = [
 export const FEATURED_BUILDS = BUILDS.filter((build) => build.featured);
 export const OTHER_BUILDS = BUILDS.filter((build) => !build.featured);
 export const SOLO_BUILT_VENTURES = FEATURED_BUILDS.filter((build) => build.role === SOLO_BUILDER_ROLE);
+export const soloVentureNames = new Intl.ListFormat('en').format(SOLO_BUILT_VENTURES.map(({ name }) => name));

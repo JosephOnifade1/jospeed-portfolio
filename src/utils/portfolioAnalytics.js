@@ -30,7 +30,7 @@ export function recordWorkView() {
 }
 
 const caseSources = [
-  'hero', 'selected_work', 'capabilities', 'next_case', 'work_archive', 'work_gallery', 'blog_post', 'builds',
+  'hero', 'selected_work', 'capabilities', 'next_case', 'work_archive', 'work_gallery', 'blog_post', 'builds', 'work_with_me',
 ];
 
 export function recordCaseView(project, entry) {
