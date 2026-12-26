@@ -2,6 +2,15 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
-  "cleanUrls": true,
-  "trailingSlash": false
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/:directory*/index{.html}?", "destination": "/:directory*", "permanent": true },
+    { "source": "/:page(blog|builds|coverflow|gallery|work|404).html", "destination": "/:page", "permanent": true },
+    { "source": "/:section(blog|case-study)/:slug([a-z0-9-]+).html", "destination": "/:section/:slug", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/:page(blog|builds|coverflow|gallery|work)", "destination": "/:page.html" },
+    { "source": "/:section(blog|case-study)/:slug([a-z0-9-]+)", "destination": "/:section/:slug.html" }
+  ]
 }

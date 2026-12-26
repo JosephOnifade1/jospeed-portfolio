@@ -93,8 +93,8 @@ export async function buildPortfolio({ build, environments: { client, ssr } }) {
   );
 }
 
-// Vercel serves the flat HTML files with cleanUrls and no trailing slash. Mirror
-// that policy in dev/preview, retaining the query but never redirecting off-site.
+// Portfolio pages use clean URLs without trailing slashes. Mirror the production
+// redirects in dev/preview, retaining the query but never redirecting off-site.
 function redirectPath(pathname, known) {
   const clean =
     pathname
@@ -107,7 +107,10 @@ function send(res, status, type, content, method) {
   res.writeHead(status, { 'Content-Type': `${type}; charset=utf-8` });
   res.end(method === 'HEAD' ? undefined : content);
 }
-const isPageRequest = (url) => !/\.[^/]+$/.test(url.pathname) || url.pathname.endsWith('.html');
+// Root-level Google verification HTML is an opaque public file. Let Vite's
+// static middleware serve the bytes from disk; never construct a proof from a URL.
+const isPageHtml = (pathname) => pathname.endsWith('.html') && !/^\/google[0-9a-f]+\.html$/.test(pathname);
+const isPageRequest = ({ pathname }) => !/\.[^/]+$/.test(pathname) || isPageHtml(pathname);
 
 export function portfolioPages() {
   return {
@@ -148,7 +151,7 @@ export function portfolioPages() {
       const known = new Set(
         fs
           .readdirSync(out, { recursive: true })
-          .filter((file) => file.endsWith('.html'))
+          .filter((file) => isPageHtml(`/${file}`))
           .map((file) => (file === 'index.html' ? '/' : `/${file.split(path.sep).join('/').slice(0, -5)}`))
       );
       server.middlewares.use((req, res, next) => {

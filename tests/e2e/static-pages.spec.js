@@ -15,10 +15,18 @@ test('discovery files, permanent redirects and real 404 responses', async ({ req
   const urls = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => url);
   expect(urls.sort()).toEqual(paths.map((p) => origin + p).sort());
   expect(await (await request.get('/robots.txt')).text()).toContain(`Sitemap: ${origin}/sitemap.xml`);
+  const proofFile = 'googlea8f7a9d878d5be73.html';
+  const proof = await request.get(`/${proofFile}`, { maxRedirects: 0 });
+  expect(proof.status()).toBe(200);
+  expect(await proof.body()).toEqual(Buffer.from(`google-site-verification: ${proofFile}`));
+  expect((await request.head(`/${proofFile}`, { maxRedirects: 0 })).status()).toBe(200);
+  expect((await request.get('/google0000000000000000.html', { maxRedirects: 0 })).status()).toBe(404);
   for (const [from, to] of [
     ['/index.html', '/'],
     ['/work.html?category=web', '/work?category=web'],
     ['/blog/index.html', '/blog'],
+    [`/blog/${posts[0].slug}.html`, `/blog/${posts[0].slug}`],
+    [`${casePaths[0]}.html?ref=work`, `${casePaths[0]}?ref=work`],
     ['/builds/?utm_source=x', '/builds?utm_source=x'],
     [`${casePaths[0]}/?utm_source=share`, `${casePaths[0]}?utm_source=share`],
   ]) {
