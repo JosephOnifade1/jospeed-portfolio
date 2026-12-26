@@ -1,3 +1,5 @@
+export const SOLO_BUILDER_ROLE = 'Founder & Solo Builder';
+
 export const PROJECTS = [
   {
     id: 'quivellox',
@@ -118,7 +120,7 @@ export const PROJECTS = [
     shareSubtitle: 'A topic feed for freelancers',
     selection: 3,
     discipline: 'Community platforms',
-    role: 'Full-stack developer',
+    role: SOLO_BUILDER_ROLE,
     delivery: 'Community web app',
     summary: 'Freelancers share practical advice in topic feeds and vote useful posts to the top.',
     visual: {

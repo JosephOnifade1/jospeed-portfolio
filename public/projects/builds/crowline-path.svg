@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 348" width="600" height="348" role="img" aria-labelledby="title desc">
+  <title id="title">Crowline: the direct application path</title>
+  <desc id="desc">Find an employer’s posting, match the role on Crowline, then apply on the employer’s site.</desc>
+  <rect width="600" height="348" fill="#dee8de"/>
+  <g fill="none" stroke="#526c5c" stroke-width="2">
+    <path d="M65 76v199"/>
+    <circle cx="65" cy="75" r="10" fill="#dee8de"/>
+    <circle cx="65" cy="174" r="10" fill="#314d3e"/>
+    <circle cx="65" cy="273" r="10" fill="#dee8de"/>
+  </g>
+  <path d="M103 116h448M103 215h448" fill="none" stroke="#adbeaf"/>
+  <g fill="#405a49" font-family="monospace" font-size="16" letter-spacing="2">
+    <text x="103" y="56">SOURCE</text>
+    <text x="103" y="155">MATCH</text>
+    <text x="103" y="254">APPLY</text>
+  </g>
+  <g fill="#1b3024" font-family="Arial, sans-serif" font-size="31" font-weight="500">
+    <text x="102" y="91">Employer listing</text>
+    <text x="102" y="190">Role match on Crowline</text>
+    <text x="102" y="289">On the employer’s site</text>
+  </g>
+  <path d="m525 286 21-21m-17 0h17v17" fill="none" stroke="#314d3e" stroke-width="3"/>
+</svg>

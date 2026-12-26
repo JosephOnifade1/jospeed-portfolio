@@ -4,7 +4,7 @@
 
 ## What changed
 
-The portfolio had eight case studies and a filterable `/work` archive, but no founder directory. The new page lists nine distinct builds: MODELEAP (Building), QUIVELLOX and BORYNX (both In Development), followed by the other six portfolio projects. The featured role is Founder & Builder. Revive Touch is a client project; the other entries describe the contributions in their case studies, not presumed startup ownership.
+The directory lists ten distinct builds: four featured founder-led ventures and six other projects. Joseph is the **founder and solo builder** of Borynx (In Development), [Crowline](https://crowline.site) (Live) and MODELEAP (Building). Quivellox retains its **Founder & Builder** credit and In Development stage. Crowline links directly to its job-search product, without an unconfirmed stack, repository or case study. Revive Touch remains client work, not a founder venture.
 
 The existing homepage, archive, gallery and case URLs remain in place. Builds is reachable from both navigation layouts, the footer, and the homepage’s Selected Work section. The new page has native links, section and project fragments, case-study return links, static HTML, canonical and Open Graph tags, an X large-image card, and a sitemap entry. The count, groups and structured list come from the directory records. See [Update the work](../README.md#update-the-work) to add another entry.
 
@@ -13,8 +13,9 @@ The existing homepage, archive, gallery and case URLs remain in place. Builds is
 | | Files |
 | --- | --- |
 | Created — directory | `src/data/builds.js`, `src/pages/Builds.jsx`, `src/styles/builds.css` |
-| Created — artwork | `public/projects/builds/author.webp`, `public/projects/builds/casting-study.webp`, `public/share/builds.jpg`, `scripts/render-builds-card.js` |
+| Created — artwork | `public/projects/builds/author.webp`, `public/projects/builds/casting-study.webp`, `public/projects/builds/crowline-path.svg`, `public/share/builds.jpg`, `scripts/render-builds-card.js` |
 | Created — verification and handoff | `tests/builds.test.js`, `tests/e2e/builds.spec.js`, `docs/builds-directory.md` |
+| Updated — Borynx credit | `src/data/projects.js`, `public/resume/joseph-onifade-resume.pdf` |
 | Updated — routes and navigation | `src/App.jsx`, `src/components/Navbar.jsx`, `src/components/Footer.jsx`, `src/sections/Projects.jsx`, `src/pages/CaseStudy.jsx`, `src/styles/portfolio.css`, `src/utils/portfolioAnalytics.js` |
 | Updated — publication and maintenance | `src/seo/pageHead.js`, `scripts/generate-seo.js`, `public/llms.txt`, `package.json`, `README.md` |
 | Updated — regression tests | `tests/e2e/static-pages.spec.js`, `tests/e2e/sharing.spec.js`, `tests/e2e/portfolio.spec.js`, `tests/e2e/support/network.js` |
@@ -30,6 +31,6 @@ The existing homepage, archive, gallery and case URLs remain in place. Builds is
 
 ## Optional inputs, not blockers
 
-- An approved MODELEAP logo, screenshot or technology list can replace the clearly captioned casting-studio illustration or supplement the entry. No official logo, product screen or stack was invented. The other two covers are the existing product captures with sample data.
+- An approved MODELEAP logo, screenshot or technology list can replace the clearly captioned casting-studio illustration or supplement the entry. No official logo, product screen or stack was invented. Borynx and Quivellox use existing product captures with sample data; Crowline’s cover is a labeled application-path diagram, not a screenshot.
 - No live product URLs were confirmed for QUIVELLOX or BORYNX. They link to their cases and public repositories. The old Fiverr Scout repo returned 404 and the Boldcaster homepage does not clearly identify the coaching MVP, so those directory entries use their case studies instead.
-- Supply lifecycle stages for the six nonfeatured projects when known. Until then, their entries say “Status not listed,” not “Live,” “Paused” or “Archived.”
+- Supply lifecycle stages for the six projects with unpublished status when known. Until then, their entries say “Status not listed,” not “Live,” “Paused” or “Archived.”

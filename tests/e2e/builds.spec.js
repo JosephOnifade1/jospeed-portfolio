@@ -49,16 +49,20 @@ test('venture hit areas open the product, case study and separate repositories, 
   await expect(mode.getByRole('link')).toHaveCount(1);
   await expect(mode.getByRole('link')).toHaveAccessibleName('Visit MODELEAP at modeleap.co (opens in a new tab)');
   await expect(mode).toContainText('Building');
-  for (const [slug, url] of [
-    ['modeleap', 'https://modeleap.co'],
-    ['quivellox', 'https://github.com/JosephOnifade1/quivellox'],
-    ['borynx', 'https://github.com/JosephOnifade1/freelancer-s-hub'],
+  for (const [slug, url, role, status] of [
+    ['modeleap', 'https://modeleap.co', 'Founder & Solo Builder', 'Building'],
+    ['quivellox', 'https://github.com/JosephOnifade1/quivellox', 'Founder & Builder', 'In Development'],
+    ['borynx', 'https://github.com/JosephOnifade1/freelancer-s-hub', 'Founder & Solo Builder', 'In Development'],
+    ['crowline', 'https://crowline.site', 'Founder & Solo Builder', 'Live'],
   ]) {
     const item = ventures.locator(`#${slug}`);
-    await expect(item).toContainText('Founder & Builder');
-    if (slug !== 'modeleap') {
-      await expect(item).toContainText('In Development');
+    await expect(item.locator('.venture-facts dd').first()).toHaveText(role);
+    await expect(item.locator('.build-stage')).toHaveText(status);
+    const hasCase = slug === 'quivellox' || slug === 'borynx';
+    if (hasCase) {
       await expect(item.locator('figcaption')).toContainText('Sample data');
+    } else {
+      await expect(item.getByRole('link')).toHaveCount(1);
     }
     const external = item.locator('a[target="_blank"]');
     await expect(external).toHaveAttribute('href', url);
@@ -67,7 +71,7 @@ test('venture hit areas open the product, case study and separate repositories, 
     await context.route(new URL(url).href, (r) => r.fulfill({ contentType: 'text/html', body: 'Test destination' }));
     const [tab] = await Promise.all([
       context.waitForEvent('page'),
-      slug === 'modeleap' ? item.click({ position: { x: 12, y: 12 } }) : external.click(),
+      hasCase ? external.click() : item.click({ position: { x: 12, y: 12 } }),
     ]);
     await expect(tab).toHaveURL(new URL(url).href);
     expect(await tab.evaluate(() => window.opener === null)).toBe(true);
@@ -104,6 +108,9 @@ test.describe('the founder directory without JavaScript', () => {
     const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
     expect(data['@type']).toBe('CollectionPage');
     expect(data.mainEntity.numberOfItems).toBe(BUILDS.length);
+    expect(data.mainEntity.itemListElement).toContainEqual(expect.objectContaining({ name: 'Crowline', url: `${canonical}#crowline` }));
+    const crowline = page.locator('#ventures #crowline').getByRole('link', { name: /Visit Crowline at crowline\.site/ });
+    await expect(crowline).toHaveAttribute('href', 'https://crowline.site');
     const image = await request.get(new URL(card).pathname);
     expect(image.status()).toBe(200);
     expect(image.headers()['content-type']).toContain('image/jpeg');
@@ -112,6 +119,7 @@ test.describe('the founder directory without JavaScript', () => {
     await expect(primary.getByRole('link', { name: 'Builds', current: 'page' })).toBeInViewport();
     await page.locator('#borynx').getByRole('link', { name: /Borynx case study/ }).click();
     await expect(page.locator('main h1')).toHaveText('Borynx');
+    await expect(page.locator('.work-facts dd').first()).toHaveText('Founder & Solo Builder');
     await page.goBack();
     await expect(page.locator('main article')).toHaveCount(BUILDS.length);
   });
