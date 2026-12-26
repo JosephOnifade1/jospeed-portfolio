@@ -5,6 +5,7 @@ import BrandLockup from './BrandLockup.jsx';
 
 const links = [
   ['Selected work', '/#projects'],
+  ['Builds', '/builds'],
   ['About', '/#about'],
   ['Blog', '/blog'],
 ];
@@ -48,8 +49,8 @@ export default function Navbar() {
       }}
     >
       <div className="wrap masthead">
-        <Link className="brand-link" to="/" onClick={() => setOpen(false)} aria-label="JOspeed home">
-          <BrandLockup />
+        <Link className="brand-link" to="/" onClick={() => setOpen(false)}>
+          <BrandLockup /><span className="visually-hidden">home</span>
         </Link>
         <nav className="mast-nav" aria-label="Primary navigation">
           {links.map(([label, url]) => (
@@ -75,7 +76,7 @@ export default function Navbar() {
       </div>
       <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-navigation" hidden={!open}>
         {[...links, ['Get in touch', '/#contact']].map(([label, url]) => (
-          <Link key={url} to={url} onClick={() => setOpen(false)}>
+          <Link key={url} to={url} aria-current={pathname === url ? 'page' : undefined} onClick={() => setOpen(false)}>
             {label}
           </Link>
         ))}

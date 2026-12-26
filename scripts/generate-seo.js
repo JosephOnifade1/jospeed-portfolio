@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { BUILDS_CARD } from '../src/data/builds.js';
 import { brand } from '../src/data/brand.js';
 import { profile } from '../src/data/profile.js';
 import { WORK_INDEX } from '../src/data/projects.js';
@@ -12,6 +13,7 @@ function routes(posts) {
     '/',
     '/blog',
     '/work',
+    '/builds',
     '/gallery',
     ...WORK_INDEX.map((p) => `/case-study/${p.id}`),
     ...posts.map((p) => `/blog/${p.slug}`),
@@ -44,6 +46,9 @@ function documentFor(template, pathname, posts, renderBody) {
 }
 
 function validateContent(posts) {
+  if (!fs.existsSync(path.join('public', BUILDS_CARD))) {
+    throw new Error(`Missing ${BUILDS_CARD}. Run npm run share:images.`);
+  }
   if (!fs.existsSync(path.join('public', profile.resume))) {
     throw new Error(`Missing résumé at ${profile.resume}. Supply the PDF or run npm run resume:pdf.`);
   }

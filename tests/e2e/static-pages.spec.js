@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
 import { readPublishedPosts } from '../../scripts/blog-content.js';
 import { WORK_INDEX } from '../../src/data/projects.js';
-import { mockExternalServices } from './support/network.js';
+import { inquiryEndpoint, mockExternalServices } from './support/network.js';
 
 const origin = 'https://buildwithjospeed.vercel.app';
 const posts = readPublishedPosts();
 const casePaths = WORK_INDEX.map((p) => `/case-study/${p.id}`);
-const paths = ['/', '/blog', '/work', '/gallery', ...casePaths, ...posts.map((p) => `/blog/${p.slug}`)];
+const paths = ['/', '/blog', '/work', '/builds', '/gallery', ...casePaths, ...posts.map((p) => `/blog/${p.slug}`)];
 
 test.beforeEach(mockExternalServices);
 
@@ -19,6 +19,7 @@ test('discovery files, permanent redirects and real 404 responses', async ({ req
     ['/index.html', '/'],
     ['/work.html?category=web', '/work?category=web'],
     ['/blog/index.html', '/blog'],
+    ['/builds/?utm_source=x', '/builds?utm_source=x'],
     [`${casePaths[0]}/?utm_source=share`, `${casePaths[0]}?utm_source=share`],
   ]) {
     const response = await request.get(from, { maxRedirects: 0 });
@@ -103,8 +104,7 @@ test.describe('read and get in touch without JavaScript', () => {
     await expect(walkthrough).toBeVisible();
     await expect(walkthrough).toContainText('Confirming it gives the player a 14:30 booking');
     await expect(page.locator('#demo').getByRole('button')).toHaveCount(0);
-    const endpoint = 'https://formspree.io/f/xpwzrpdb';
-    await page.route(endpoint, (route) => route.fulfill({ contentType: 'text/html', body: 'Test receipt' }));
+    await page.route(inquiryEndpoint, (route) => route.fulfill({ contentType: 'text/html', body: 'Test receipt' }));
     const inquiry = { name: 'Test Reader', email: 'reader@example.com', message: 'Another mobile app.' };
     for (const include of [true, false]) {
       if (!include) await page.goto('/case-study/revive-touch');
@@ -117,7 +117,7 @@ test.describe('read and get in touch without JavaScript', () => {
       await form.getByLabel('Email address').fill(inquiry.email);
       await form.getByLabel('About your project or role').fill(inquiry.message);
       const [request] = await Promise.all([
-        page.waitForRequest(endpoint), form.getByRole('button', { name: 'Send message' }).click(),
+        page.waitForRequest(inquiryEndpoint), form.getByRole('button', { name: 'Send message' }).click(),
       ]);
       expect(request.method()).toBe('POST');
       expect(Object.fromEntries(new URLSearchParams(request.postData()))).toEqual(
@@ -127,14 +127,13 @@ test.describe('read and get in touch without JavaScript', () => {
   });
 
   test('the native inquiry is a POST, not personal information in a URL', async ({ page }) => {
-    const endpoint = 'https://formspree.io/f/xpwzrpdb';
-    await page.route(endpoint, (route) =>
+    await page.route(inquiryEndpoint, (route) =>
       route.fulfill({ contentType: 'text/html', body: '<p>Test receipt</p>' })
     );
     await page.goto('/#contact');
     const form = page.getByRole('form', { name: 'Have a project or a role in mind? Let’s talk.' });
     await expect(form).toHaveAttribute('method', 'post');
-    await expect(form).toHaveAttribute('action', endpoint);
+    await expect(form).toHaveAttribute('action', inquiryEndpoint);
     await expect(page.locator('#contact')).toContainText('Ibadan, Nigeria');
     const inquiry = {
       name: 'Test Reader',
@@ -145,11 +144,11 @@ test.describe('read and get in touch without JavaScript', () => {
     await form.getByLabel('Email address').fill(inquiry.email);
     await form.getByLabel('About your project or role').fill(inquiry.message);
     const [sent] = await Promise.all([
-      page.waitForRequest((req) => req.url().startsWith(endpoint)),
+      page.waitForRequest((req) => req.url().startsWith(inquiryEndpoint)),
       form.getByRole('button', { name: 'Send message' }).click(),
     ]);
     expect(sent.method()).toBe('POST');
-    expect(sent.url()).toBe(endpoint);
+    expect(sent.url()).toBe(inquiryEndpoint);
     expect(Object.fromEntries(new URLSearchParams(sent.postData()))).toEqual(inquiry);
   });
 });

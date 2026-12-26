@@ -1,5 +1,6 @@
 import { brand, brandLogo, cardSize } from '../data/brand.js';
 import { locationLabel, profile, profileSummary } from '../data/profile.js';
+import { BUILDS, BUILDS_CARD } from '../data/builds.js';
 import { WORK_INDEX } from '../data/projects.js';
 import { homeSchema } from './homeSchema.js';
 
@@ -33,6 +34,25 @@ export function pageFor(pathname, posts) {
       title: homeTitle,
       description: profileSummary,
       schema: homeSchema(SITE_ORIGIN),
+    };
+  }
+  if (path === '/builds') {
+    const title = `Things I'm Building | ${profile.name}`;
+    const description = 'Explore startups, AI products, software experiments and projects built by Joseph Onifade.';
+    return {
+      path, title, description,
+      image: BUILDS_CARD, imageSize: cardSize,
+      imageAlt: `Things I'm building. ${profile.name}’s independent founder directory.`,
+      schema: {
+        '@context': 'https://schema.org', '@type': 'CollectionPage',
+        name: title, description, url: siteUrl(path), author: { '@type': 'Person', name: profile.name, url: siteUrl('/') },
+        mainEntity: {
+          '@type': 'ItemList', numberOfItems: BUILDS.length,
+          itemListElement: BUILDS.map((build, i) => ({
+            '@type': 'ListItem', position: i + 1, name: build.name, url: siteUrl(`${path}#${build.slug}`),
+          })),
+        },
+      },
     };
   }
   const section = path === '/coverflow' ? '/gallery' : path;
