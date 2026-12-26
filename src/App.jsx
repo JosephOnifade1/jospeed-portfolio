@@ -12,6 +12,7 @@ import Projects from './sections/Projects.jsx';
 import BlogInsights from './sections/BlogInsights.jsx';
 import CaseStudy from './pages/CaseStudy.jsx';
 import ProjectArchive from './pages/ProjectArchive.jsx';
+import Builds from './pages/Builds.jsx';
 import BlogIndex from './pages/BlogIndex.jsx';
 import BlogPost from './pages/BlogPost.jsx';
 import NotFound from './pages/NotFound.jsx';
@@ -43,6 +44,7 @@ export default function App() {
       <Analytics />
       <Routes>
         <Route caseSensitive path="/" element={<Portfolio />} />
+        <Route caseSensitive path="/builds" element={<Builds />} />
         <Route caseSensitive path="/work" element={<ProjectArchive />} />
         <Route caseSensitive path="/gallery" element={<ProjectArchive gallery />} />
         <Route caseSensitive path="/coverflow" element={<ProjectArchive gallery />} />

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { mockExternalServices } from './support/network.js';
+import { inquiryEndpoint, mockExternalServices } from './support/network.js';
 
 test.beforeEach(mockExternalServices);
 
@@ -34,7 +34,7 @@ test('featured work → case study → inquiry, with retry and attribution', asy
 
   await expect(page.getByRole('form').getByText('Reference: Revive Touch', { exact: true })).toBeVisible();
   let attempts = 0;
-  await page.route('https://formspree.io/f/xpwzrpdb', async (route) => {
+  await page.route(inquiryEndpoint, async (route) => {
     attempts++;
     expect(route.request().postDataJSON()).toEqual({
       name: 'Example',
@@ -64,8 +64,7 @@ test('featured work → case study → inquiry, with retry and attribution', asy
 });
 
 test('a removed reference or a general inquiry never submits the last case viewed', async ({ page }) => {
-  const endpoint = 'https://formspree.io/f/xpwzrpdb';
-  await page.route(endpoint, (route) => route.fulfill({ json: { ok: true } }));
+  await page.route(inquiryEndpoint, (route) => route.fulfill({ json: { ok: true } }));
   for (const similar of [true, false]) {
     await page.goto('/case-study/quivellox');
     await page.getByRole('link', { name: similar ? 'Start a similar project' : 'Contact', exact: true }).click();
@@ -83,7 +82,7 @@ test('a removed reference or a general inquiry never submits the last case viewe
     }
     await expect(form.locator('[name="reference"]')).toHaveCount(0);
     const [request] = await Promise.all([
-      page.waitForRequest(endpoint),
+      page.waitForRequest(inquiryEndpoint),
       form.getByRole('button', { name: 'Send message' }).click(),
     ]);
     expect(request.method()).toBe('POST');

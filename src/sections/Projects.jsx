@@ -96,6 +96,10 @@ export default function Projects() {
           </span>
           <ArrowRight className="archive-invite-arrow" size={23} aria-hidden="true" />
         </Link>
+        <p className="founder-directory-invite">
+          For my own products and what’s in development,{' '}
+          <Link to="/builds">browse the founder directory <ArrowRight size={15} aria-hidden="true" /></Link>
+        </p>
       </div>
     </section>
   );
